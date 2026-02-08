@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.ecommerceapp.views.ProductListController"
+      spacing="10" alignment="TOP_CENTER" style="-fx-padding: 10;">
+    <Label text="Product List"/>
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Refresh" onAction="#handleRefresh"/>
+        <ProgressIndicator fx:id="loadingIndicator" prefHeight="25" prefWidth="25"/>
+    </HBox>
+    <Label fx:id="statusLabel" text="Click 'Refresh' to load products."/>
+    <ListView fx:id="productListView" VBox.vgrow="ALWAYS"/>
+</VBox>

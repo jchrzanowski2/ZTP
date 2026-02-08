@@ -1,0 +1,38 @@
+### Add product
+POST http://localhost:8080/api/v1/products
+Content-Type: application/json
+
+{
+  "name": "LaptopDell",
+  "price": 3000,
+  "category": "electronics"
+}
+
+### Add product
+POST http://localhost:8080/api/v1/products
+Content-Type: application/json
+
+{
+  "name": "parasol",
+  "price": 14,
+  "category": "odziez"
+}
+
+### Get products
+GET http://localhost:8080/api/v1/products
+
+### Get product ID 1
+GET http://localhost:8080/api/v1/products/1
+
+### Update product ID 1
+PUT http://localhost:8080/api/v1/products/3
+Content-Type: application/json
+
+{
+  "name": "costam",
+  "price": 10,
+  "category": "kabelki"
+}
+
+### Delete product ID 2
+DELETE http://localhost:8080/api/v1/products/2

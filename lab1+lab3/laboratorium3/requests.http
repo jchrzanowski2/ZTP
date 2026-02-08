@@ -1,0 +1,75 @@
+
+# 24b96ee4-e089-4aa2-b9db-1d6144dea20f
+# 47541786-1b96-418b-92ca-9d893996d0d5
+
+### 1. Stwórz nowy koszyk
+POST http://localhost:8081/api/v1/carts
+Content-Type: application/json
+
+{
+  "userId": "user"
+}
+
+### 2. Dodaj pierwszy produkt
+POST http://localhost:8081/api/v1/carts/96b0f934-a7af-49f6-a537-a440880dab24/items
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 2
+}
+
+### 3. Sprawdź zawartość koszyka
+GET http://localhost:8081/api/v1/carts/96b0f934-a7af-49f6-a537-a440880dab24
+
+
+### 4. Dodaj drugi inny produkt
+POST http://localhost:8081/api/v1/carts/96b0f934-a7af-49f6-a537-a440880dab24/items
+Content-Type: application/json
+
+{
+  "productId": 2,
+  "quantity": 5
+}
+
+### 5. Sprawdź koszyk
+GET http://localhost:8081/api/v1/carts/e5243a38-e7e6-422c-a102-c948764774da
+
+### 6. Dodaj ponownie PIERWSZY produkt (ID=1), tym razem w ilości 3
+POST http://localhost:8081/api/v1/carts/e5243a38-e7e6-422c-a102-c948764774da/items
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 3
+}
+
+### 7. Sprawdzenie zawartości koszyka
+GET http://localhost:8081/api/v1/carts/e5243a38-e7e6-422c-a102-c948764774da
+
+### 8. Zmniejsz ilość produktu 1 o 2 sztuki
+DELETE http://localhost:8081/api/v1/carts/e5243a38-e7e6-422c-a102-c948764774da/items
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 2
+}
+
+### 9. Sprawdź koszyk
+GET http://localhost:8081/api/v1/carts/e5243a38-e7e6-422c-a102-c948764774da
+
+### 10. Usuń całkowicie produkt 2
+DELETE http://localhost:8081/api/v1/carts/e5243a38-e7e6-422c-a102-c948764774da/items
+Content-Type: application/json
+
+{
+  "productId": 2,
+  "quantity": 999
+}
+
+### 11. Sprawdź koszyk
+GET http://localhost:8081/api/v1/carts/e5243a38-e7e6-422c-a102-c948764774da
+
+### 12. Zatwierdź koszyk (Checkout)
+POST http://localhost:8081/api/v1/carts/e5243a38-e7e6-422c-a102-c948764774da/checkout
